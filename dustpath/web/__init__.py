@@ -6,7 +6,7 @@ import optparse
 from .. import models
 from . import oauth2
 from . import acl
-from . import api
+# from . import api
 from . import views
 from . import nats
 
@@ -16,11 +16,12 @@ app = Flask(__name__)
 def create_app():
     app.config.from_object("dustpath.default_settings")
     app.config.from_envvar("DUSTPATH_SETTINGS", silent=True)
+
     acl.init_acl(app)
     models.init_db(app)
     oauth2.init_oauth(app)
     views.register_blueprint(app)
-    api.init_api(app)
+    # api.init_api(app)
     nats.init_nats(app)
 
     return app

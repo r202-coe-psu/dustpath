@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, url_for, redirect, request
+from flask import Blueprint, render_template, url_for, redirect, request, session
 from flask_login import login_user, logout_user, login_required, current_user
 from dustpath import models
 from dustpath.web import forms
@@ -18,6 +18,7 @@ def login():
 def login_oauth(name):
     client = oauth2.oauth2_client
     redirect_uri = url_for("accounts.authorized_oauth", name=name, _external=True)
+    print(f"\n[DEBUG] Redirect URI: {redirect_uri}\n")
     response = None
     if name == "google":
         response = client.google.authorize_redirect(redirect_uri)
@@ -43,6 +44,7 @@ def authorized_oauth(name):
         print(e)
         return redirect(url_for("accounts.login"))
 
+    session["oauth_token"] = name
     return oauth2.handle_authorized_oauth2(remote, token)
 
 

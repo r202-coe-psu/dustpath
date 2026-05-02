@@ -123,7 +123,10 @@ def init_oauth(app):
     # app.register_blueprint(loginpass_bp)
     oauth2_client.register(
         name="google",
-        server_metadata_url=app.config.get("GOOGLE_METADATA_URL"),
+        client_id=app.config.get("GOOGLE_CLIENT_ID"),
+        client_secret=app.config.get("GOOGLE_SECRET"),
+        authorize_url=app.config.get("GOOGLE_AUTH_URL"),
+        server_metadata_url=app.config.get("GOOGLE_SERVER_METADATA_URL"),
     )
     oauth2_client.register(
         name="facebook",
